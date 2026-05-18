@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RONEX | Premium Fashion</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --dark-bg: #000;
+      --card-bg: #111;
+      --border-color: #222;
+      --text-gray: #bbb;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body{
+      background: var(--dark-bg);
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* Header & Navigation */
+    header{
+      width:100%;
+      padding:20px 8%;
+      position:fixed;
+      top:0;
+      left:0;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      z-index:1000;
+      background:rgba(0,0,0,0.7);
+      backdrop-filter:blur(10px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:700;
+      color: var(--gold);
+      letter-spacing:2px;
+      cursor: pointer;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin-left:30px;
+      transition:0.3s;
+      font-weight: 500;
+    }
+
+    nav a:hover, nav a.active{
+      color: var(--gold);
+    }
+
+    .nav-icons {
+      display: flex;
+      align-items: center;
+      margin-left: 30px;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      margin-left: 20px;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    .icon-btn:hover {
+      color: var(--gold);
+    }
+
+    .badge {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: var(--gold);
+      color: black;
+      font-size: 11px;
+      font-weight: bold;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Hero Section */
+    .hero{
+      height:100vh;
+      background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.8)),
+      url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?q=80&w=1974&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:20px;
+    }
+
+    .hero-content h1{
+      font-size:80px;
+      color: var(--gold);
+      margin-bottom:20px;
+      letter-spacing: 5px;
+    }
+
+    .hero-content p{
+      font-size:22px;
+      color:#ddd;
+      margin-bottom:30px;
+    }
+
+    /* Buttons */
+    .btn{
+      padding:15px 35px;
+      background: var(--gold);
+      color:black;
+      border:none;
+      text-decoration:none;
+      font-weight:600;
+      border-radius:50px;
+      transition:0.3s;
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .btn:hover{
+      background:white;
+      transform:scale(1.05);
+      box-shadow: 0 10px 20px rgba(214, 175, 55, 0.2);
+    }
+
+    .btn-sm {
+      padding: 8px 15px;
+      font-size: 13px;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 1px solid #333;
+      margin-top: 10px;
+    }
+    .btn-secondary:hover {
+      background: #222;
+      color: white;
+    }
+
+    /* Section Global Titles */
+    .section-title{
+      text-align:center;
+      font-size:40px;
+      margin:80px 0 50px;
+      color: var(--gold);
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    /* Products Grid */
+    .products-container {
+      padding: 0 8% 80px;
+    }
+
+    .products{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background: var(--card-bg);
+      border-radius: 20px;
+      overflow:hidden;
+      transition: 0.4s ease;
+      border:1px solid var(--border-color);
+      transform-style: preserve-3d;
+      perspective: 1000px;
+    }
+
+    .card:hover{
+      border-color: var(--gold);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+    }
+
+    .card-img-container {
+      position: relative;
+      overflow: hidden;
+      height:350px;
+    }
+
+    .card img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition: 0.5s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.08);
+    }
+
+    .card-content{
+      padding:25px;
+    }
+
+    .card-content h3{
+      margin-bottom:10px;
+      color:#fff;
+      font-size: 20px;
+    }
+
+    .price-action {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 15px;
+    }
+
+    .price{
+      color: var(--gold);
+      font-size:22px;
+      font-weight:600;
+    }
+
+    /* About Section */
+    .about{
+      padding:100px 10%;
+      text-align:center;
+      background:#0d0d0d;
+    }
+
+    .about p{
+      max-width:700px;
+      margin:auto;
+      line-height:1.8;
+      color: var(--text-gray);
+      margin-top:20px;
+      font-size: 18px;
+    }
+
+    /* Contact Section */
+    .contact{
+      padding:100px 10%;
+      text-align:center;
+    }
+
+    .contact input,
+    .contact textarea{
+      width:100%;
+      max-width:600px;
+      padding:15px;
+      margin:10px 0;
+      background: var(--card-bg);
+      border:1px solid #333;
+      color:white;
+      border-radius:10px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .contact input:focus,
+    .contact textarea:focus{
+      border-color: var(--gold);
+    }
+
+    .contact button{
+      margin-top:15px;
+    }
+
+    /* Side Panes (Cart, Login, Dashboard) */
+    .side-pane {
+      position: fixed;
+      top: 0;
+      right: -450px;
+      width: 420px;
+      height: 100vh;
+      background: #0a0a0a;
+      z-index: 2000;
+      box-shadow: -10px 0 30px rgba(0,0,0,0.8);
+      transition: 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+      padding: 40px 30px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .side-pane.open {
+      right: 0;
+    }
+
+    .pane-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      border-bottom: 1px solid #222;
+      padding-bottom: 15px;
+    }
+
+    .pane-header h2 {
+      color: var(--gold);
+      font-size: 24px;
+    }
+
+    .close-pane {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* Cart Styles */
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      margin-bottom: 20px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+      background: #111;
+      padding: 10px;
+      border-radius: 10px;
+      position: relative;
+    }
+
+    .cart-item img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-right: 15px;
+    }
+
+    .cart-item-info h4 {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .cart-item-info p {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .remove-item {
+      position: absolute;
+      right: 15px;
+      color: #ff4444;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .cart-total {
+      border-top: 1px solid #222;
+      padding-top: 20px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    /* Forms Styles */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #aaa;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px;
+      background: #111;
+      border: 1px solid #333;
+      color: white;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: var(--gold);
+    }
+
+    /* Dashboard Specific Styles */
+    .dashboard-content {
+      flex: 1;
+      overflow-y: auto;
+    }
+    .product-list-admin {
+      margin-top: 20px;
+    }
+    .admin-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      background: #111;
+      margin-bottom: 10px;
+      border-radius: 8px;
+    }
+
+    /* Floating WhatsApp Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      background: #25d366;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      z-index: 999;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 15px rgba(37, 211, 102, 0.5);
+    }
+
+    /* Checkout Overlay */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.8);
+      z-index: 3000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .payment-modal {
+      background: #111;
+      border: 1px solid var(--gold);
+      padding: 40px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+    }
+
+    /* Footer */
+    footer{
+      text-align:center;
+      padding:25px;
+      background:#0a0a0a;
+      color:#777;
+      border-top: 1px solid #111;
+    }
+
+    /* Media Queries */
+    @media(max-width:768px){
+      header { padding: 20px 5%; }
+      .hero-content h1{ font-size:45px; }
+      nav { display:none; }
+      .side-pane { width: 100%; right: -100%; }
+      .nav-icons-mobile { display: flex; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <a href="https://wa.me/201006150050" class="whatsapp-float" target="_blank" id="whatsappLink">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <header>
+    <div class="logo" onclick="window.scrollTo(0,0)">RONEX</div>
+    <nav id="mainNav">
+      <a href="#" class="active">Home</a>
+      <a href="#products">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-icons">
+      <button class="icon-btn" id="loginBtn" title="Login"><i class="fas fa-user"></i></button>
+      <button class="icon-btn" id="dashboardBtn" title="Dashboard" style="display:none;"><i class="fas fa-sliders-h"></i></button>
+      <button class="icon-btn" id="cartBtn" title="Cart">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+      <h1>RONEX</h1>
+      <p>Premium Fashion For Modern Style</p>
+      <a href="#products" class="btn">Shop Now</a>
+    </div>
+  </section>
+
+  <h2 class="section-title" id="products" data-aos="fade-up">Featured Collection</h2>
+  <section class="products-container">
+    <div class="products" id="productsGrid">
+      </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2 class="section-title" data-aos="fade-up">About RONEX</h2>
+    <p data-aos="fade-up" data-aos-delay="200">
+      RONEX is more than fashion. It’s a premium streetwear identity built for modern style, confidence, and luxury aesthetics.
+    </p>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2 class="section-title" data-aos="fade-up">Contact Us</h2>
+    <div data-aos="fade-up" data-aos-delay="200">
+      <input type="text" id="contactName" placeholder="Your Name"><br>
+      <input type="email" id="contactEmail" placeholder="Your Email"><br>
+      <input type="tel" id="contactPhone" placeholder="Your Phone Number"><br>
+      <input type="text" id="contactLocation" placeholder="Full Address / المكان بالتفصيل"><br>
+      <textarea rows="5" id="contactMessage" placeholder="Your Message"></textarea><br>
+      <button class="btn" id="contactSubmitBtn" onclick="sendContactEmail()">Send Message</button>
+    </div>
+  </section>
+
+  <div class="side-pane" id="cartPane">
+    <div class="pane-header">
+      <h2>Your Bag</h2>
+      <button class="close-pane" onclick="togglePane('cartPane')">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItemsContainer">
+      </div>
+    <div class="cart-total">
+      <span>Total:</span>
+      <span id="cartTotalSum">$0</span>
+    </div>
+    <button class="btn" style="width: 100%;" onclick="openCheckout()">Proceed To Checkout</button>
+    <button class="btn btn-secondary" style="width: 100%;" onclick="orderViaEmail()">Order via Email</button>
+  </div>
+
+  <div class="side-pane" id="loginPane">
+    <div class="pane-header">
+      <h2>Account Login</h2>
+      <button class="close-pane" onclick="togglePane('loginPane')">&times;</button>
+    </div>
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label>Email / Username</label>
+        <input type="text" id="username" required placeholder="admin to test">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password" required placeholder="admin123">
+      </div>
+      <button type="submit" class="btn" style="width:100%;">Login</button>
+    </form>
+    <div id="loginStatus" style="margin-top: 15px; color: var(--gold); text-align: center;"></div>
+  </div>
+
+  <div class="side-pane" id="dashboardPane" style="width: 450px;">
+    <div class="pane-header">
+      <h2>Admin Dashboard</h2>
+      <button class="close-pane" onclick="togglePane('dashboardPane')">&times;</button>
+    </div>
+    <div class="dashboard-content">
+      <h3>Add New Product</h3>
+      <form id="addProductForm" onsubmit="addNewProduct(event)" style="margin-top:15px;">
+        <div class="form-group">
+          <label>Product Title</label>
+          <input type="text" id="pTitle" required>
+        </div>
+        <div class="form-group">
+          <label>Price ($)</label>
+          <input type="number" id="pPrice" required>
+        </div>
+        <div class="form-group">
+          <label>Image URL</label>
+          <input type="text" id="pImg" required value="https://images.unsplash.com/photo-1509281373149-e957c6296406?q=80&w=800">
+        </div>
+        <button type="submit" class="btn btn-sm" style="width: 100%;">Add Product</button>
+      </form>
+      
+      <h3 style="margin-top:30px;">Manage Products</h3>
+      <div class="product-list-admin" id="adminProductsList">
+        </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="paymentModal">
+    <div class="payment-modal">
+      <h2 style="color: var(--gold); margin-bottom: 20px;">Secure Checkout</h2>
+      <p style="margin-bottom: 20px; color: #aaa;">Simulation of Premium Payment Gateway</p>
+      <form onsubmit="processPayment(event)">
+        <div class="form-group" style="text-align: left;">
+          <label>Cardholder Name</label>
+          <input type="text" required placeholder="John Doe">
+        </div>
+        <div class="form-group" style="text-align: left;">
+          <label>Card Number</label>
+          <input type="text" required placeholder="ffff-ffff-ffff-ffff" pattern="\d{16}" title="16 digits numbers required">
+        </div>
+        <div class="display: flex; gap: 10px;">
+          <div class="form-group" style="text-align: left; width: 48%; display:inline-block;">
+            <label>Expiry</label>
+            <input type="text" required placeholder="MM/YY">
+          </div>
+          <div class="form-group" style="text-align: left; width: 48%; display:inline-block; float: right;">
+            <label>CVC</label>
+            <input type="password" required placeholder="***" pattern="\d{3}">
+          </div>
+        </div>
+        <button type="submit" class="btn" style="width: 100%; margin-top: 20px;" id="payBtn">Pay Now</button>
+        <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="closeCheckout()">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 RONEX — All Rights Reserved
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+
+  <script>
+    // --- Initial Mock Data ---
+    let initialProducts = [
+      { id: 1, title: "Luxury Hoodie", price: 59, img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800" },
+      { id: 2, title: "Black Outfit", price: 89, img: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=800" },
+      { id: 3, title: "Modern Jacket", price: 110, img: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=800" },
+      { id: 4, title: "Urban Cap", price: 25, img: "https://images.unsplash.com/photo-1534215754734-18e55d13ce35?q=80&w=800" }
+    ];
+
+    // Load from local storage or set initial
+    let products = JSON.parse(localStorage.getItem('ronex_products')) || initialProducts;
+    let cart = JSON.parse(localStorage.getItem('ronex_cart')) || [];
+    let isAdmin = sessionStorage.getItem('ronex_isAdmin') === 'true';
+
+    // --- Core App Initialization ---
+    document.addEventListener("DOMContentLoaded", () => {
+      AOS.init({ duration: 800, once: true });
+      renderProducts();
+      updateCartUI();
+      checkAdminStatus();
+      setupNavScroll();
+    });
+
+    // --- Navigation UI Highlighting ---
+    function setupNavScroll() {
+      const links = document.querySelectorAll('nav a');
+      window.addEventListener('scroll', () => {
+        let curr = '';
+        document.querySelectorAll('section, header, h2').forEach(s => {
+          const top = s.offsetTop;
+          if (pageYOffset >= top - 100) curr = s.getAttribute('id');
+        });
+        links.forEach(a => {
+          a.classList.remove('active');
+          if (a.getAttribute('href').includes(curr)) a.classList.add('active');
+        });
+      });
+    }
+
+    // --- Render Functions ---
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = '';
+      products.forEach(p => {
+        grid.innerHTML += `
+          <div class="card" data-aos="fade-up" data-tilt>
+            <div class="card-img-container">
+              <img src="${p.img}" alt="${p.title}">
+            </div>
+            <div class="card-content">
+              <h3>${p.title}</h3>
+              <div class="price-action">
+                <div class="price">$${p.price}</div>
+                <button class="btn btn-sm" onclick="addToCart(${p.id})">Add To Bag</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      VanillaTilt.init(document.querySelectorAll("[data-tilt]"), { max: 10, speed: 400 });
+      localStorage.setItem('ronex_products', JSON.stringify(products));
+      renderAdminProducts();
+    }
+
+    function renderAdminProducts() {
+      const list = document.getElementById('adminProductsList');
+      if(!list) return;
+      list.innerHTML = '';
+      products.forEach(p => {
+        list.innerHTML += `
+          <div class="admin-item">
+            <span>${p.title} ($${p.price})</span>
+            <button class="remove-item" onclick="deleteProduct(${p.id})" style="position:static;"><i class="fas fa-trash"></i></button>
+          </div>
+        `;
+      });
+    }
+
+    // --- Pane Controls ---
+    function togglePane(id) {
+      document.getElementById(id).classList.toggle('open');
+    }
+
+    document.getElementById('cartBtn').addEventListener('click', () => togglePane('cartPane'));
+    document.getElementById('loginBtn').addEventListener('click', () => togglePane('loginPane'));
+    document.getElementById('dashboardBtn').addEventListener('click', () => togglePane('dashboardPane'));
+
+    // --- Cart Actions ---
+    function addToCart(id) {
+      const item = products.find(p => p.id === id);
+      cart.push(item);
+      updateCartUI();
+      togglePane('cartPane');
+    }
+
+    // --- إرسال رسائل الدعم الفني والاستفسارات مباشرة إلى الإيميل الخاص بك ---
+    function sendContactEmail() {
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const phone = document.getElementById('contactPhone').value.trim();
+      const location = document.getElementById('contactLocation').value.trim();
+      const msg = document.getElementById('contactMessage').value.trim();
+      const btn = document.getElementById('contactSubmitBtn');
+
+      if(!name || !email || !phone || !location || !msg) {
+        alert("Please fill all fields first! / برجاء ملء جميع الحقول أولاً");
+        return;
+      }
+
+      btn.innerText = "Sending...";
+      btn.disabled = true;
+
+      // تم تعديل الرابط السحري هنا بنجاح 👍
+      const formspreeEndpoint = "https://formspree.io/f/xeedqedq"; 
+
+      fetch(formspreeEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          FormType: "Contact Message / استفسار عميل",
+          Name: name,
+          Email: email,
+          Phone: phone,
+          Location: location,
+          Message: msg
+        })
+      })
+      .then(response => {
+        if(response.ok) {
+          alert("Your message has been sent directly to our email! / تم إرسال رسالتك للإيميل بنجاح");
+          document.getElementById('contactName').value = '';
+          document.getElementById('contactEmail').value = '';
+          document.getElementById('contactPhone').value = '';
+          document.getElementById('contactLocation').value = '';
+          document.getElementById('contactMessage').value = '';
+        } else {
+          alert("Oops! There was a problem sending your message.");
+        }
+      })
+      .catch(error => {
+        alert("Error connecting to the mail server.");
+      })
+      .finally(() => {
+        btn.innerText = "Send Message";
+        btn.disabled = false;
+      });
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      document.getElementById('cartBadge').innerText = cart.length;
+      const container = document.getElementById('cartItemsContainer');
+      container.innerHTML = '';
+      
+      let total = 0;
+      cart.forEach((item, index) => {
+        total += item.price;
+        container.innerHTML += `
+          <div class="cart-item">
+            <img src="${item.img}" alt="${item.title}">
+            <div class="cart-item-info">
+              <h4>${item.title}</h4>
+              <p>$${item.price}</p>
+            </div>
+            <button class="remove-item" onclick="removeFromCart(${index})"><i class="fas fa-times"></i></button>
+          </div>
+        `;
+      });
+      document.getElementById('cartTotalSum').innerText = `$${total}`;
+      localStorage.setItem('ronex_cart', JSON.stringify(cart));
+    }
+
+    // --- Authentication ---
+    function handleLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+
+      if(user === 'admin' && pass === 'admin123') {
+        isAdmin = true;
+        sessionStorage.setItem('ronex_isAdmin', 'true');
+        checkAdminStatus();
+        document.getElementById('loginStatus').innerText = "Logged in successfully as Admin!";
+        setTimeout(() => { togglePane('loginPane'); }, 1000);
+      } else {
+        document.getElementById('loginStatus').innerText = "Invalid credentials. Use admin/admin123";
+      }
+    }
+
+    function checkAdminStatus() {
+      if(isAdmin) {
+        document.getElementById('dashboardBtn').style.display = 'block';
+      } else {
+        document.getElementById('dashboardBtn').style.display = 'none';
+      }
+    }
+
+    // --- Dashboard Actions ---
+    function addNewProduct(e) {
+      e.preventDefault();
+      const title = document.getElementById('pTitle').value;
+      const price = parseInt(document.getElementById('pPrice').value);
+      const img = document.getElementById('pImg').value;
+      const id = Date.now();
+
+      products.push({ id, title, price, img });
+      renderProducts();
+      document.getElementById('addProductForm').reset();
+    }
+
+    function deleteProduct(id) {
+      products = products.filter(p => p.id !== id);
+      renderProducts();
+    }
+
+    // --- Checkout & Order Processing ---
+    function openCheckout() {
+      if(cart.length === 0) return alert("Your bag is empty!");
+      togglePane('cartPane');
+      document.getElementById('paymentModal').classList.add('open');
+    }
+
+    function closeCheckout() {
+      document.getElementById('paymentModal').classList.remove('open');
+    }
+
+    // محاكاة بوابات الدفع الإلكتروني
+    function processPayment(e) {
+      e.preventDefault();
+      const btn = document.getElementById('payBtn');
+      btn.innerText = "Processing Transaction...";
+      btn.disabled = true;
+
+      setTimeout(() => {
+        alert("Payment Successful! Thank you for purchasing from RONEX.");
+        cart = [];
+        updateCartUI();
+        closeCheckout();
+        btn.innerText = "Pay Now";
+        btn.disabled = false;
+      }, 2500);
+    }
+
+    // --- إرسال الطلبات (الأوردرات) من السلة مباشرة إلى الإيميل الخاص بك ---
+    function orderViaEmail() {
+      if(cart.length === 0) return alert("Your bag is empty!");
+      
+      let itemDetails = "";
+      let total = 0;
+      
+      cart.forEach((item, index) => {
+        itemDetails += `${index + 1}. ${item.title} ($${item.price}) \n`;
+        total += item.price;
+      });
+
+      // تم تعديل الرابط السحري هنا بنجاح 👍
+      const formspreeEndpoint = "https://formspree.io/f/xeedqedq"; 
+
+      if(!confirm("Are you sure you want to send this order request via Email?")) return;
+
+      fetch(formspreeEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          FormType: "New Order Request / أوردر شراء جديد",
+          Products: itemDetails,
+          TotalAmount: `$${total}`
+        })
+      })
+      .then(response => {
+        if(response.ok) {
+          alert("Order Request Sent Successfully to RONEX Email! / تم إرسال طلب الشراء لإيميل البراند بنجاح");
+          cart = [];
+          updateCartUI();
+          togglePane('cartPane');
+        } else {
+          alert("Problem sending the order via Email.");
+        }
+      })
+      .catch(error => {
+        alert("Network error while placing the order.");
+      });
+    }
+  </script>
+</body>
+</html>
